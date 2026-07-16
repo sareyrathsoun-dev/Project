@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ReactJS-Part-3.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="lab-part-3-%E2%80%93-students-crud-dashboard-supabase--react">Lab Part 3 – Students CRUD Dashboard (Supabase + React)</h1>
+<hr>
+<h2 id="file-structure">File Structure</h2>
+<pre class="hljs"><code><div>src/
+├── components/
+│   └── DashboardComponents.jsx     (UPDATE - Add TableHeaderRow &amp; TableRow)
+│   ├── Footer.jsx        
+|   └── Navbar.jsx
+├── lib/
+|   └── supabaseClient.js
+├── pages/
+│   ├── HomePage.jsx                (UPDATE - Import &amp; Display StudentsPanel)
+│   ├── LoginPage.jsx        
+|   └── RegisterPage.jsx
+│   └── students/
+│       ├── StudentsPanel.jsx        (CREATE - Main CRUD logic &amp; state management)
+│       └── components/
+│           ├── StudentForm.jsx      (CREATE - Form for adding &amp; editing students)
+│           └── StudentsTable.jsx    (CREATE - Display students in table with 
+</div></code></pre>
+<hr>
+<h2 id="install-dependencies">Install Dependencies</h2>
+<p>Before starting, install the Heroicons library for the icons:</p>
+<pre class="hljs"><code><div>npm install @heroicons/react
+</div></code></pre>
+<p>Supabase</p>
+<pre class="hljs"><code><div>npm install @supabase/supabase-js react-router-dom
+</div></code></pre>
+<p>TailwindCSS</p>
+<pre class="hljs"><code><div>npm install tailwindcss @tailwindcss/vite
+</div></code></pre>
+<h2 id="step-1-update-dashboardcomponentsjsx">Step 1: Update DashboardComponents.jsx</h2>
+<p>Update your <code>src/components/DashboardComponents.jsx</code> and add these 2 new components:</p>
+<ul>
+<li><strong>Add TableHeaderRow</strong> - displays table headers with proper styling</li>
+<li><strong>Update TableRow</strong> - displays each row of data with borders (except last row)</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-comment">// src/components/DashboardComponents.jsx</span>
+
+<span class="hljs-keyword">export</span> <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">StatCard</span>(<span class="hljs-params">{ title, value, color = <span class="hljs-string">"text-blue-600"</span> }</span>) </span>{
+  <span class="hljs-keyword">return</span> (
+    <span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"bg-white rounded-xl border border-gray-200 p-5"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"text-sm text-gray-500"</span>&gt;</span>{title}<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">className</span>=<span class="hljs-string">{</span>`<span class="hljs-attr">text-3xl</span> <span class="hljs-attr">font-bold</span> <span class="hljs-attr">mt-2</span> ${<span class="hljs-attr">color</span>}`}&gt;</span>{value}<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span>
+  );
+}
+
+<span class="hljs-comment">// Table Header Row</span>
+<span class="hljs-keyword">export</span> <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">TableHeaderRow</span>(<span class="hljs-params">{ headers }</span>) </span>{
+  <span class="hljs-keyword">return</span> (
+    <span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">thead</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"bg-gray-50 text-gray-600"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+        {headers.map((label, index) =&gt; (
+          <span class="hljs-tag">&lt;<span class="hljs-name">th</span>
+            <span class="hljs-attr">key</span>=<span class="hljs-string">{index}</span>
+            <span class="hljs-attr">className</span>=<span class="hljs-string">"px-6 py-3 text-left font-semibold text-gray-700"</span>
+          &gt;</span>
+            {label}
+          <span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span>
+        ))}
+      <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">thead</span>&gt;</span></span>
+  );
+}
+
+<span class="hljs-comment">// Table Row</span>
+<span class="hljs-keyword">export</span> <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">TableRow</span>(<span class="hljs-params">{ items, isLast }</span>) </span>{
+  <span class="hljs-comment">// items is an array of values : [s.id, s.name_latin, s.gender, ...]</span>
+  <span class="hljs-keyword">const</span> cellClass =
+    <span class="hljs-string">"px-6 py-3"</span> + (isLast ? <span class="hljs-string">""</span> : <span class="hljs-string">" border-b border-gray-200"</span>);
+  <span class="hljs-keyword">return</span> (
+    <span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+      {items.map((value, index) =&gt; (
+        <span class="hljs-tag">&lt;<span class="hljs-name">td</span> <span class="hljs-attr">key</span>=<span class="hljs-string">{index}</span> <span class="hljs-attr">className</span>=<span class="hljs-string">{cellClass}</span>&gt;</span>
+          {value}
+        <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+      ))}
+    <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span></span>
+  );
+}
+</div></code></pre>
+<hr>
+<h2 id="step-2-create-studentformjsx">Step 2: Create StudentForm.jsx</h2>
+<p>Create a new file: <code>src/pages/students/components/StudentForm.jsx</code></p>
+<p>This component handles:</p>
+<ul>
+<li><strong>Form state</strong> for name, gender, and year of birth</li>
+<li><strong>Create mode</strong> - adds a new student to the database</li>
+<li><strong>Edit mode</strong> - updates an existing student's information</li>
+<li><strong>Form reset</strong> - clears fields after submit</li>
+<li><strong>Validation</strong> - ensures all fields are filled before submitting</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-comment">// src/pages/students/components/StudentForm.jsx</span>
+<span class="hljs-keyword">import</span> { useMemo, useState } <span class="hljs-keyword">from</span> <span class="hljs-string">"react"</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">StudentForm</span>(<span class="hljs-params">{
+  onCreate,
+  onUpdate,
+  selectedStudent,
+  onCancelEdit,
+}</span>) </span>{
+  <span class="hljs-keyword">const</span> isEditMode = !!selectedStudent;
+
+  <span class="hljs-comment">// Common Patterns 5: Form Reset (base local state)</span>
+  <span class="hljs-keyword">const</span> [formState, setFormState] = useState({
+    <span class="hljs-attr">name_latin</span>: <span class="hljs-string">""</span>,
+    <span class="hljs-attr">gender</span>: <span class="hljs-string">"Male"</span>,
+    <span class="hljs-attr">year_of_birth</span>: <span class="hljs-string">""</span>,
+  });
+
+  <span class="hljs-comment">// Data Flow 2: Display (Render)</span>
+  <span class="hljs-comment">// Derive current values from selectedStudent + local edits</span>
+  <span class="hljs-keyword">const</span> mergedValues = useMemo(<span class="hljs-function"><span class="hljs-params">()</span> =&gt;</span> {
+    <span class="hljs-keyword">if</span> (!isEditMode || !selectedStudent) <span class="hljs-keyword">return</span> formState;
+
+    <span class="hljs-keyword">return</span> {
+      <span class="hljs-attr">name_latin</span>:
+        formState.name_latin !== <span class="hljs-string">""</span>
+          ? formState.name_latin
+          : selectedStudent.name_latin ?? <span class="hljs-string">""</span>,
+      <span class="hljs-attr">gender</span>:
+        formState.gender !== <span class="hljs-string">"Male"</span>
+          ? formState.gender
+          : selectedStudent.gender ?? <span class="hljs-string">"Male"</span>,
+      <span class="hljs-attr">year_of_birth</span>:
+        formState.year_of_birth !== <span class="hljs-string">""</span>
+          ? formState.year_of_birth
+          : selectedStudent.year_of_birth?.toString() ?? <span class="hljs-string">""</span>,
+    };
+  }, [isEditMode, formState, selectedStudent]);
+
+  <span class="hljs-comment">// Data Flow 3: User Action (typing in inputs)</span>
+  <span class="hljs-keyword">const</span> handleChange = <span class="hljs-function">(<span class="hljs-params">field</span>) =&gt;</span> <span class="hljs-function">(<span class="hljs-params">e</span>) =&gt;</span> {
+    <span class="hljs-keyword">const</span> value = e.target.value;
+    setFormState(<span class="hljs-function">(<span class="hljs-params">prev</span>) =&gt;</span> ({
+      ...prev,
+      [field]: value,
+    }));
+  };
+
+  <span class="hljs-comment">// Data Flow 3: User Action (submit form)</span>
+  <span class="hljs-keyword">const</span> handleSubmit = <span class="hljs-keyword">async</span> (e) =&gt; {
+    e.preventDefault();
+
+    <span class="hljs-keyword">const</span> { name_latin, gender, year_of_birth } = mergedValues;
+
+    <span class="hljs-keyword">if</span> (isEditMode &amp;&amp; selectedStudent) {
+      <span class="hljs-comment">// Data Flow 4: API Call (UPDATE)</span>
+      <span class="hljs-keyword">await</span> onUpdate(selectedStudent.id, name_latin, gender, year_of_birth);
+      <span class="hljs-comment">// Common Patterns 5: Form Reset after successful UPDATE</span>
+      setFormState({ <span class="hljs-attr">name_latin</span>: <span class="hljs-string">""</span>, <span class="hljs-attr">gender</span>: <span class="hljs-string">"Male"</span>, <span class="hljs-attr">year_of_birth</span>: <span class="hljs-string">""</span> });
+      onCancelEdit(); <span class="hljs-comment">// exit edit mode</span>
+    } <span class="hljs-keyword">else</span> {
+      <span class="hljs-comment">// Data Flow 4: API Call (CREATE)</span>
+      <span class="hljs-keyword">await</span> onCreate(name_latin, gender, year_of_birth);
+      <span class="hljs-comment">// Common Patterns 5: Form Reset after successful CREATE</span>
+      setFormState({ <span class="hljs-attr">name_latin</span>: <span class="hljs-string">""</span>, <span class="hljs-attr">gender</span>: <span class="hljs-string">"Male"</span>, <span class="hljs-attr">year_of_birth</span>: <span class="hljs-string">""</span> });
+    }
+    <span class="hljs-comment">// Data Flow 5 &amp; 6: Refresh state + Re-render</span>
+    <span class="hljs-comment">// (handled in parent via setStudents and React re-render)</span>
+  };
+
+  <span class="hljs-keyword">const</span> handleCancel = <span class="hljs-function"><span class="hljs-params">()</span> =&gt;</span> {
+    <span class="hljs-comment">// Common Patterns 5: Form Reset when cancelling edit</span>
+    setFormState({ <span class="hljs-attr">name_latin</span>: <span class="hljs-string">""</span>, <span class="hljs-attr">gender</span>: <span class="hljs-string">"Male"</span>, <span class="hljs-attr">year_of_birth</span>: <span class="hljs-string">""</span> });
+    onCancelEdit();
+  };
+
+  <span class="hljs-keyword">const</span> title = isEditMode ? <span class="hljs-string">"Edit Student"</span> : <span class="hljs-string">"Add New Student"</span>;
+
+  <span class="hljs-keyword">return</span> (
+    <span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">form</span>
+      <span class="hljs-attr">onSubmit</span>=<span class="hljs-string">{handleSubmit}</span>
+      <span class="hljs-attr">className</span>=<span class="hljs-string">"space-y-4 p-4 border rounded-lg bg-white shadow"</span>
+    &gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">h3</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"text-lg font-semibold"</span>&gt;</span>{title}<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"grid md:grid-cols-3 gap-4"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"block text-sm font-medium mb-1"</span>&gt;</span>
+            Name (Latin)
+          <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">input</span>
+            <span class="hljs-attr">className</span>=<span class="hljs-string">"w-full border rounded px-2 py-1 text-sm"</span>
+            <span class="hljs-attr">value</span>=<span class="hljs-string">{mergedValues.name_latin}</span>
+            <span class="hljs-attr">onChange</span>=<span class="hljs-string">{handleChange(</span>"<span class="hljs-attr">name_latin</span>")}
+            <span class="hljs-attr">placeholder</span>=<span class="hljs-string">"Student name"</span>
+          /&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"block text-sm font-medium mb-1"</span>&gt;</span>Gender<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">select</span>
+            <span class="hljs-attr">className</span>=<span class="hljs-string">"w-full border rounded px-2 py-1 text-sm"</span>
+            <span class="hljs-attr">value</span>=<span class="hljs-string">{mergedValues.gender}</span>
+            <span class="hljs-attr">onChange</span>=<span class="hljs-string">{handleChange(</span>"<span class="hljs-attr">gender</span>")}
+          &gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">option</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"Male"</span>&gt;</span>Male<span class="hljs-tag">&lt;/<span class="hljs-name">option</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">option</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"Female"</span>&gt;</span>Female<span class="hljs-tag">&lt;/<span class="hljs-name">option</span>&gt;</span>
+          <span class="hljs-tag">&lt;/<span class="hljs-name">select</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"block text-sm font-medium mb-1"</span>&gt;</span>
+            Year of Birth
+          <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">input</span>
+            <span class="hljs-attr">className</span>=<span class="hljs-string">"w-full border rounded px-2 py-1 text-sm"</span>
+            <span class="hljs-attr">type</span>=<span class="hljs-string">"number"</span>
+            <span class="hljs-attr">value</span>=<span class="hljs-string">{mergedValues.year_of_birth}</span>
+            <span class="hljs-attr">onChange</span>=<span class="hljs-string">{handleChange(</span>"<span class="hljs-attr">year_of_birth</span>")}
+            <span class="hljs-attr">placeholder</span>=<span class="hljs-string">"1999"</span>
+            <span class="hljs-attr">min</span>=<span class="hljs-string">"1900"</span>
+            <span class="hljs-attr">max</span>=<span class="hljs-string">{new</span> <span class="hljs-attr">Date</span>()<span class="hljs-attr">.getFullYear</span>()}
+          /&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"flex gap-2"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">button</span>
+          <span class="hljs-attr">type</span>=<span class="hljs-string">"submit"</span>
+          <span class="hljs-attr">className</span>=<span class="hljs-string">"px-4 py-1.5 rounded bg-blue-600 text-white text-sm"</span>
+        &gt;</span>
+          {isEditMode ? "Update Student" : "Add Student"}
+        <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+
+        {isEditMode &amp;&amp; (
+          <span class="hljs-tag">&lt;<span class="hljs-name">button</span>
+            <span class="hljs-attr">type</span>=<span class="hljs-string">"button"</span>
+            <span class="hljs-attr">onClick</span>=<span class="hljs-string">{handleCancel}</span>
+            <span class="hljs-attr">className</span>=<span class="hljs-string">"px-4 py-1.5 rounded border text-sm"</span>
+          &gt;</span>
+            Cancel
+          <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+        )}
+      <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span></span>
+  );
+}
+</div></code></pre>
+<hr>
+<h2 id="step-3-create-studentstablejsx">Step 3: Create StudentsTable.jsx</h2>
+<p>Create a new file: <code>src/pages/students/components/StudentsTable.jsx</code></p>
+<p>This component displays:</p>
+<ul>
+<li><strong>Row number (#)</strong> - displays row index instead of database ID</li>
+<li><strong>Student rows</strong> - one row per student with their data</li>
+<li><strong>Edit button</strong> - allows editing a student's information</li>
+<li><strong>Delete button</strong> - removes a student from the database</li>
+<li><strong>Empty message</strong> - shows when no students exist yet</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-comment">// src/pages/students/components/StudentsTable.jsx</span>
+<span class="hljs-keyword">import</span> { 
+  TableRow,
+  TableHeaderRow,
+} <span class="hljs-keyword">from</span> <span class="hljs-string">"../../../components/DashboardComponents"</span>;
+<span class="hljs-keyword">import</span> { 
+  PencilSquareIcon, 
+  TrashIcon } 
+<span class="hljs-keyword">from</span> <span class="hljs-string">"@heroicons/react/24/outline"</span>;
+
+
+<span class="hljs-keyword">export</span> <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">StudentsTable</span>(<span class="hljs-params">{ students, onEdit, onDelete }</span>) </span>{
+  <span class="hljs-keyword">if</span> (!students || students.length === <span class="hljs-number">0</span>) {
+    <span class="hljs-keyword">return</span> (
+      <span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"text-gray-500"</span>&gt;</span>
+        No students found. Add one to get started!
+      <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
+    );
+  }
+  <span class="hljs-keyword">const</span> headerLabels = [
+    <span class="hljs-string">"#"</span>,
+    <span class="hljs-string">"Name (Latin)"</span>,
+    <span class="hljs-string">"Gender"</span>,
+    <span class="hljs-string">"Year of Birth"</span>,
+    <span class="hljs-string">"Actions"</span>,
+  ];
+
+
+  <span class="hljs-keyword">return</span> (
+    <span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"border border-gray-200 rounded-lg bg-white  overflow-x-auto"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">table</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"min-w-full text-sm"</span>&gt;</span>
+        {/* Header uses component */}
+        <span class="hljs-tag">&lt;<span class="hljs-name">TableHeaderRow</span> <span class="hljs-attr">headers</span>=<span class="hljs-string">{headerLabels}</span> /&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">tbody</span>&gt;</span>
+          {students.map((s, index) =&gt; (
+            <span class="hljs-tag">&lt;<span class="hljs-name">TableRow</span>
+              <span class="hljs-attr">key</span>=<span class="hljs-string">{s.id}</span>
+              <span class="hljs-attr">items</span>=<span class="hljs-string">{[</span>
+                <span class="hljs-attr">index</span> + <span class="hljs-attr">1</span>,   // <span class="hljs-attr">Display</span> <span class="hljs-attr">row</span> <span class="hljs-attr">number</span> <span class="hljs-attr">instead</span> <span class="hljs-attr">of</span> <span class="hljs-attr">student</span> <span class="hljs-attr">ID</span>
+                <span class="hljs-attr">s.name_latin</span>,
+                <span class="hljs-attr">s.gender</span>,
+                <span class="hljs-attr">s.year_of_birth</span>,
+                // <span class="hljs-attr">last</span> <span class="hljs-attr">cell:</span> <span class="hljs-attr">actions</span> <span class="hljs-attr">as</span> <span class="hljs-attr">JSX</span>, <span class="hljs-attr">but</span> <span class="hljs-attr">still</span> <span class="hljs-attr">just</span> <span class="hljs-attr">1</span> <span class="hljs-attr">item</span> <span class="hljs-attr">in</span> <span class="hljs-attr">the</span> <span class="hljs-attr">array</span>
+                &lt;<span class="hljs-attr">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"space-x-2"</span> <span class="hljs-attr">key</span>=<span class="hljs-string">"actions"</span>&gt;</span>
+                  <span class="hljs-tag">&lt;<span class="hljs-name">button</span>
+                    <span class="hljs-attr">onClick</span>=<span class="hljs-string">{()</span> =&gt;</span> onEdit(s)}
+                    className="px-2 py-1 text-xs rounded bg-yellow-100 text-yellow-800 hover:bg-yellow-200 inline-flex items-center gap-1"
+                  &gt;
+                    <span class="hljs-tag">&lt;<span class="hljs-name">PencilSquareIcon</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"w-4 h-4"</span> /&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>Edit<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                  <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+                  <span class="hljs-tag">&lt;<span class="hljs-name">button</span>
+                    <span class="hljs-attr">onClick</span>=<span class="hljs-string">{()</span> =&gt;</span> onDelete(s.id)}
+                    className="px-2 py-1 text-xs rounded bg-red-100 text-red-700 hover:bg-red-200 inline-flex items-center gap-1"
+                  &gt;
+                    <span class="hljs-tag">&lt;<span class="hljs-name">TrashIcon</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"w-4 h-4"</span> /&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>Delete<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                  <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>,
+              ]}
+            /&gt;
+          ))}
+        <span class="hljs-tag">&lt;/<span class="hljs-name">tbody</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">table</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span>
+  );
+}
+</div></code></pre>
+<hr>
+<h2 id="step-4-create-studentspaneljsx">Step 4: Create StudentsPanel.jsx</h2>
+<p>Create a new file: <code>src/pages/students/StudentsPanel.jsx</code></p>
+<p>This is the <strong>main CRUD component</strong> that handles:</p>
+<ul>
+<li><strong>Fetching students</strong> from Supabase database on component mount</li>
+<li><strong>Creating students</strong> - adds new student with form validation</li>
+<li><strong>Reading students</strong> - displays list with search/filter functionality</li>
+<li><strong>Updating students</strong> - modifies existing student information</li>
+<li><strong>Deleting students</strong> - removes student with confirmation dialog</li>
+<li><strong>Loading state</strong> - shows skeleton while fetching data</li>
+<li><strong>Error handling</strong> - displays error messages if something fails</li>
+<li><strong>Search/filter</strong> - debounced search by student name</li>
+<li><strong>Statistics</strong> - shows total, male, and female student counts</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-keyword">import</span> { useEffect, useMemo, useState } <span class="hljs-keyword">from</span> <span class="hljs-string">"react"</span>;
+<span class="hljs-keyword">import</span> { supabase } <span class="hljs-keyword">from</span> <span class="hljs-string">"../../lib/supabaseClient.js"</span>;
+<span class="hljs-keyword">import</span> { StudentForm } <span class="hljs-keyword">from</span> <span class="hljs-string">"./components/StudentForm.jsx"</span>;
+<span class="hljs-keyword">import</span> { StudentsTable } <span class="hljs-keyword">from</span> <span class="hljs-string">"./components/StudentsTable.jsx"</span>;
+<span class="hljs-keyword">import</span> { StatCard } <span class="hljs-keyword">from</span> <span class="hljs-string">"../../components/DashboardComponents.jsx"</span>;
+<span class="hljs-keyword">import</span> { MagnifyingGlassIcon, PlusIcon } <span class="hljs-keyword">from</span> <span class="hljs-string">"@heroicons/react/24/outline"</span>;
+
+
+<span class="hljs-keyword">export</span> <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">StudentsPanel</span>(<span class="hljs-params"></span>) </span>{
+  <span class="hljs-keyword">const</span> [students, setStudents] = useState([]);
+  <span class="hljs-keyword">const</span> [selectedStudent, setSelectedStudent] = useState(<span class="hljs-literal">null</span>);
+
+  <span class="hljs-comment">// Common Patterns 1: Loading State</span>
+  <span class="hljs-keyword">const</span> [loading, setLoading] = useState(<span class="hljs-literal">false</span>);
+
+  <span class="hljs-comment">// Common Patterns 2: Error Handling</span>
+  <span class="hljs-keyword">const</span> [errorMessage, setErrorMessage] = useState(<span class="hljs-string">""</span>);
+
+  <span class="hljs-comment">// Common Patterns 8: Debouncing Search/Filter</span>
+  <span class="hljs-keyword">const</span> [searchTerm, setSearchTerm] = useState(<span class="hljs-string">""</span>);
+  <span class="hljs-keyword">const</span> [debouncedSearch, setDebouncedSearch] = useState(<span class="hljs-string">""</span>);
+
+  <span class="hljs-comment">// inside StudentsPanel</span>
+  <span class="hljs-keyword">const</span> [showForm, setShowForm] = useState(<span class="hljs-literal">false</span>);
+
+  <span class="hljs-comment">// ===== Data Flow 1: Component Mounts (useEffect) =====</span>
+  <span class="hljs-comment">// Fetch initial data from Supabase when component is first rendered</span>
+  useEffect(<span class="hljs-function"><span class="hljs-params">()</span> =&gt;</span> {
+    <span class="hljs-keyword">let</span> isMounted = <span class="hljs-literal">true</span>;
+
+    <span class="hljs-keyword">const</span> fetchStudents = <span class="hljs-keyword">async</span> () =&gt; {
+      setLoading(<span class="hljs-literal">true</span>);
+      <span class="hljs-keyword">const</span> { data, error } = <span class="hljs-keyword">await</span> supabase
+        .from(<span class="hljs-string">"students"</span>)
+        .select(<span class="hljs-string">"*"</span>)
+        .order(<span class="hljs-string">"id"</span>, { <span class="hljs-attr">ascending</span>: <span class="hljs-literal">true</span> });
+
+      <span class="hljs-keyword">if</span> (!isMounted) <span class="hljs-keyword">return</span>;
+
+      <span class="hljs-keyword">if</span> (error) {
+        <span class="hljs-built_in">console</span>.error(<span class="hljs-string">"Error:"</span>, error.message);
+        setErrorMessage(error.message); <span class="hljs-comment">// Common Patterns 2</span>
+      } <span class="hljs-keyword">else</span> {
+        setStudents(data || []); <span class="hljs-comment">// Data Flow 5: Refresh State</span>
+        setErrorMessage(<span class="hljs-string">""</span>);
+      }
+      setLoading(<span class="hljs-literal">false</span>); <span class="hljs-comment">// Common Patterns 1</span>
+    };
+
+    fetchStudents();
+
+    <span class="hljs-keyword">return</span> <span class="hljs-function"><span class="hljs-params">()</span> =&gt;</span> {
+      isMounted = <span class="hljs-literal">false</span>;
+    };
+  }, []);
+
+  <span class="hljs-comment">// ===== Common Patterns 8: Debouncing Search/Filter =====</span>
+  useEffect(<span class="hljs-function"><span class="hljs-params">()</span> =&gt;</span> {
+    <span class="hljs-keyword">const</span> timer = setTimeout(<span class="hljs-function"><span class="hljs-params">()</span> =&gt;</span> {
+      setDebouncedSearch(searchTerm.trim().toLowerCase());
+    }, <span class="hljs-number">400</span>);
+
+    <span class="hljs-keyword">return</span> <span class="hljs-function"><span class="hljs-params">()</span> =&gt;</span> clearTimeout(timer);
+  }, [searchTerm]);
+
+  <span class="hljs-comment">// ===== Data Flow 2: Display (Render) with filtered list =====</span>
+  <span class="hljs-keyword">const</span> filteredStudents = useMemo(<span class="hljs-function"><span class="hljs-params">()</span> =&gt;</span> {
+    <span class="hljs-keyword">if</span> (!debouncedSearch) <span class="hljs-keyword">return</span> students;
+    <span class="hljs-keyword">return</span> students.filter(<span class="hljs-function">(<span class="hljs-params">s</span>) =&gt;</span>
+      s.name_latin?.toLowerCase().includes(debouncedSearch)
+    );
+  }, [students, debouncedSearch]);
+
+  <span class="hljs-comment">// ===== Common Patterns 3: Input Validation helper =====</span>
+  <span class="hljs-keyword">const</span> validateStudent = <span class="hljs-function">(<span class="hljs-params">name_latin, gender, year_of_birth</span>) =&gt;</span> {
+    <span class="hljs-keyword">if</span> (!name_latin || !gender || !year_of_birth) {
+      alert(<span class="hljs-string">"All fields are required!"</span>);
+      <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+    }
+
+    <span class="hljs-keyword">const</span> yearNum = <span class="hljs-built_in">parseInt</span>(year_of_birth);
+    <span class="hljs-keyword">const</span> currentYear = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Date</span>().getFullYear();
+    <span class="hljs-keyword">if</span> (<span class="hljs-built_in">isNaN</span>(yearNum) || yearNum &lt; <span class="hljs-number">1900</span> || yearNum &gt; currentYear) {
+      alert(<span class="hljs-string">"Please enter a valid year of birth!"</span>);
+      <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+    }
+
+    <span class="hljs-keyword">if</span> (![<span class="hljs-string">"Male"</span>, <span class="hljs-string">"Female"</span>, <span class="hljs-string">"Other"</span>].includes(gender)) {
+      alert(<span class="hljs-string">"Please select a valid gender!"</span>);
+      <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+    }
+
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+  };
+
+  <span class="hljs-comment">// ===== Data Flow 3–6: CREATE (Alternative Approach: Optimistic Update) =====</span>
+  <span class="hljs-keyword">const</span> createStudent = <span class="hljs-keyword">async</span> (name_latin, gender, year_of_birth) =&gt; {
+    <span class="hljs-keyword">if</span> (!validateStudent(name_latin, gender, year_of_birth)) <span class="hljs-keyword">return</span>;
+
+    <span class="hljs-keyword">const</span> tempId = <span class="hljs-built_in">Date</span>.now();
+    <span class="hljs-keyword">const</span> optimisticStudent = {
+      <span class="hljs-attr">id</span>: tempId,
+      name_latin,
+      gender,
+      <span class="hljs-attr">year_of_birth</span>: <span class="hljs-built_in">parseInt</span>(year_of_birth),
+    };
+
+    <span class="hljs-comment">// Data Flow 5: Refresh State (optimistic)</span>
+    setStudents(<span class="hljs-function">(<span class="hljs-params">prev</span>) =&gt;</span> [...prev, optimisticStudent]);
+    <span class="hljs-comment">// Data Flow 6: Re-render happens automatically</span>
+
+    <span class="hljs-comment">// Data Flow 4: API Call to Supabase</span>
+    <span class="hljs-keyword">const</span> { data, error } = <span class="hljs-keyword">await</span> supabase
+      .from(<span class="hljs-string">"students"</span>)
+      .insert([
+        { name_latin, gender, <span class="hljs-attr">year_of_birth</span>: optimisticStudent.year_of_birth },
+      ])
+      .select();
+
+    <span class="hljs-keyword">if</span> (error) {
+      <span class="hljs-built_in">console</span>.error(<span class="hljs-string">"Error:"</span>, error.message);
+      alert(<span class="hljs-string">"Failed to add student"</span>);
+      <span class="hljs-comment">// Common Patterns 2 + rollback</span>
+      setStudents(<span class="hljs-function">(<span class="hljs-params">prev</span>) =&gt;</span> prev.filter(<span class="hljs-function">(<span class="hljs-params">s</span>) =&gt;</span> s.id !== tempId));
+    } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (data &amp;&amp; data[<span class="hljs-number">0</span>]) {
+      <span class="hljs-comment">// Replace temp row with real row (correct id from Supabase)</span>
+      setStudents(<span class="hljs-function">(<span class="hljs-params">prev</span>) =&gt;</span>
+        prev.map(<span class="hljs-function">(<span class="hljs-params">s</span>) =&gt;</span> (s.id === tempId ? data[<span class="hljs-number">0</span>] : s))
+      );
+    }
+  };
+
+  <span class="hljs-comment">// ===== Data Flow 3–6: UPDATE (Optimistic Update) =====</span>
+  <span class="hljs-keyword">const</span> updateStudent = <span class="hljs-keyword">async</span> (id, name_latin, gender, year_of_birth) =&gt; {
+    <span class="hljs-keyword">if</span> (!validateStudent(name_latin, gender, year_of_birth)) <span class="hljs-keyword">return</span>;
+
+    <span class="hljs-keyword">const</span> yearNum = <span class="hljs-built_in">parseInt</span>(year_of_birth);
+    <span class="hljs-keyword">const</span> previous = students; <span class="hljs-comment">// snapshot for rollback</span>
+
+    <span class="hljs-comment">// Optimistic update in local state</span>
+    setStudents(<span class="hljs-function">(<span class="hljs-params">prev</span>) =&gt;</span>
+      prev.map(<span class="hljs-function">(<span class="hljs-params">s</span>) =&gt;</span>
+        s.id === id ? { ...s, name_latin, gender, <span class="hljs-attr">year_of_birth</span>: yearNum } : s
+      )
+    );
+
+    <span class="hljs-comment">// API Call</span>
+    <span class="hljs-keyword">const</span> { error } = <span class="hljs-keyword">await</span> supabase
+      .from(<span class="hljs-string">"students"</span>)
+      .update({ name_latin, gender, <span class="hljs-attr">year_of_birth</span>: yearNum })
+      .eq(<span class="hljs-string">"id"</span>, id);
+
+    <span class="hljs-keyword">if</span> (error) {
+      <span class="hljs-built_in">console</span>.error(<span class="hljs-string">"Error:"</span>, error.message);
+      alert(<span class="hljs-string">"Failed to update student"</span>);
+      setStudents(previous); <span class="hljs-comment">// rollback on error</span>
+    } <span class="hljs-keyword">else</span> {
+      setSelectedStudent(<span class="hljs-literal">null</span>);
+    }
+  };
+
+  <span class="hljs-comment">// ===== Data Flow 3–6: DELETE (Optimistic Update) =====</span>
+  <span class="hljs-keyword">const</span> deleteStudent = <span class="hljs-keyword">async</span> (id) =&gt; {
+    <span class="hljs-comment">// Common Patterns 4: Confirmation Dialogs</span>
+    <span class="hljs-keyword">const</span> confirmDelete = <span class="hljs-built_in">window</span>.confirm(
+      <span class="hljs-string">"Are you sure you want to delete this student?"</span>
+    );
+    <span class="hljs-keyword">if</span> (!confirmDelete) <span class="hljs-keyword">return</span>;
+
+    <span class="hljs-keyword">const</span> previous = students;
+
+    <span class="hljs-comment">// Optimistic remove in local state</span>
+    setStudents(<span class="hljs-function">(<span class="hljs-params">prev</span>) =&gt;</span> prev.filter(<span class="hljs-function">(<span class="hljs-params">s</span>) =&gt;</span> s.id !== id));
+
+    <span class="hljs-comment">// API Call</span>
+    <span class="hljs-keyword">const</span> { error } = <span class="hljs-keyword">await</span> supabase.from(<span class="hljs-string">"students"</span>).delete().eq(<span class="hljs-string">"id"</span>, id);
+
+    <span class="hljs-keyword">if</span> (error) {
+      <span class="hljs-built_in">console</span>.error(<span class="hljs-string">"Error:"</span>, error.message);
+      alert(<span class="hljs-string">"Failed to delete student"</span>);
+      setStudents(previous); <span class="hljs-comment">// rollback</span>
+    }
+  };
+
+  <span class="hljs-keyword">const</span> handleEditClick = <span class="hljs-function">(<span class="hljs-params">student</span>) =&gt;</span> {
+    <span class="hljs-comment">// Data Flow 3: User Action (click Edit)</span>
+    setSelectedStudent(student);
+    setShowForm(<span class="hljs-literal">true</span>); <span class="hljs-comment">// show form in edit mode</span>
+  };
+
+  <span class="hljs-keyword">const</span> handleCancelEdit = <span class="hljs-function"><span class="hljs-params">()</span> =&gt;</span> {
+    setSelectedStudent(<span class="hljs-literal">null</span>);
+    setShowForm(<span class="hljs-literal">false</span>); <span class="hljs-comment">// hide form</span>
+  };
+
+  <span class="hljs-comment">// ==== Simple statistics for StatCard (Lab Part 3 extra) ====</span>
+  <span class="hljs-keyword">const</span> totalStudents = students.length;
+  <span class="hljs-keyword">const</span> maleCount = students.filter(<span class="hljs-function">(<span class="hljs-params">s</span>) =&gt;</span> s.gender === <span class="hljs-string">"Male"</span>).length;
+  <span class="hljs-keyword">const</span> femaleCount = students.filter(<span class="hljs-function">(<span class="hljs-params">s</span>) =&gt;</span> s.gender === <span class="hljs-string">"Female"</span>).length;
+
+  <span class="hljs-keyword">return</span> (
+    <span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"w-full max-w-6xl mx-auto space-y-6"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">h2</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"text-2xl font-bold"</span>&gt;</span>Students (CRUD)<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+
+      {/* Common Patterns 2: Show error */}
+      {errorMessage &amp;&amp; (
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"rounded bg-red-100 text-red-700 px-4 py-2 text-sm"</span>&gt;</span>
+          {errorMessage}
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+      )}
+
+      {/* Lab Part 3: Stats using StatCard */}
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">StatCard</span> <span class="hljs-attr">title</span>=<span class="hljs-string">"Total Students"</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{totalStudents}</span> /&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">StatCard</span> <span class="hljs-attr">title</span>=<span class="hljs-string">"Male"</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{maleCount}</span> <span class="hljs-attr">color</span>=<span class="hljs-string">"text-blue-600"</span> /&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">StatCard</span> <span class="hljs-attr">title</span>=<span class="hljs-string">"Female"</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{femaleCount}</span> <span class="hljs-attr">color</span>=<span class="hljs-string">"text-pink-600"</span> /&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+      {/* Controls for showing the form */}
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"flex items-center justify-between"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h3</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"text-lg font-semibold"</span>&gt;</span>Students<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"flex items-center gap-2"</span>&gt;</span>
+          {/* Search + Debounce (Common Patterns 8) */}
+          <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"relative flex-1"</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">MagnifyingGlassIcon</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"w-4 h-4 absolute left-2 top-1/2 -translate-y-1/2 text-gray-400"</span> /&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">input</span>
+              <span class="hljs-attr">className</span>=<span class="hljs-string">"border border-gray-200 rounded-full pl-7 pr-2 py-1 text-sm w-full"</span>
+              <span class="hljs-attr">placeholder</span>=<span class="hljs-string">"Search by name..."</span>
+              <span class="hljs-attr">value</span>=<span class="hljs-string">{searchTerm}</span>
+              <span class="hljs-attr">onChange</span>=<span class="hljs-string">{(e)</span> =&gt;</span> setSearchTerm(e.target.value)}
+            /&gt;
+          <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">button</span>
+            <span class="hljs-attr">type</span>=<span class="hljs-string">"button"</span>
+            <span class="hljs-attr">onClick</span>=<span class="hljs-string">{()</span> =&gt;</span> {
+              setSelectedStudent(null);  // create mode
+              setShowForm(true);
+            }}
+            className="px-3 py-1.5 rounded-full bg-blue-600 text-white text-sm flex items-center gap-1"
+          &gt;
+            <span class="hljs-tag">&lt;<span class="hljs-name">PlusIcon</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"w-4 h-4"</span> /&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>Add New Student<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+          <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        
+      <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+      {/* Form handles CREATE &amp; UPDATE (Data Flow 3–5) */}
+      {showForm &amp;&amp; (
+        <span class="hljs-tag">&lt;<span class="hljs-name">StudentForm</span>
+          <span class="hljs-attr">onCreate</span>=<span class="hljs-string">{createStudent}</span>
+          <span class="hljs-attr">onUpdate</span>=<span class="hljs-string">{updateStudent}</span>
+          <span class="hljs-attr">selectedStudent</span>=<span class="hljs-string">{selectedStudent}</span>
+          <span class="hljs-attr">onCancelEdit</span>=<span class="hljs-string">{handleCancelEdit}</span>
+        /&gt;</span>
+      )}
+
+      {/* Common Patterns 9: Loading Skeleton */}
+      {loading ? (
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"space-y-2"</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"h-4 bg-gray-200 rounded animate-pulse"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"h-4 bg-gray-200 rounded animate-pulse"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"h-4 bg-gray-200 rounded animate-pulse"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+      ) : (
+        <span class="hljs-tag">&lt;&gt;</span>
+          {/* Main CRUD table (edit/delete actions) */}
+          <span class="hljs-tag">&lt;<span class="hljs-name">StudentsTable</span>
+            <span class="hljs-attr">students</span>=<span class="hljs-string">{filteredStudents}</span>
+            <span class="hljs-attr">onEdit</span>=<span class="hljs-string">{handleEditClick}</span>
+            <span class="hljs-attr">onDelete</span>=<span class="hljs-string">{deleteStudent}</span>
+          /&gt;</span>
+
+          
+        <span class="hljs-tag">&lt;/&gt;</span></span>
+      )}
+    &lt;<span class="hljs-regexp">/section&gt;
+  );
+}
+
+</span></div></code></pre>
+<hr>
+<h2 id="step-5-update-homepagejsx">Step 5: Update HomePage.jsx</h2>
+<p>Update your existing <code>src/pages/HomePage.jsx</code>:</p>
+<p>This component now displays:</p>
+<ul>
+<li><strong>For authenticated users</strong> - shows the Dashboard with StudentsPanel CRUD interface</li>
+<li><strong>For non-authenticated users</strong> - shows the public welcome page</li>
+<li><strong>StudentsPanel integration</strong> - renders the full CRUD dashboard inside a styled container</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-comment">// src/pages/HomePage.jsx</span>
+<span class="hljs-keyword">import</span> profilePic <span class="hljs-keyword">from</span> <span class="hljs-string">"../assets/profile.jpg"</span>;
+<span class="hljs-keyword">import</span> StemBuilding <span class="hljs-keyword">from</span> <span class="hljs-string">"../assets/stem.jpeg"</span>;
+<span class="hljs-keyword">import</span> { StudentsPanel } <span class="hljs-keyword">from</span> <span class="hljs-string">"./Students/StudentsPanel"</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">HomePage</span>(<span class="hljs-params">{ user }</span>) </span>{
+  <span class="hljs-comment">// ================= DASHBOARD =================</span>
+  <span class="hljs-keyword">if</span> (user) {
+    <span class="hljs-keyword">return</span> (
+      <span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">main</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"bg-gray-50 flex-1"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"max-w-6xl mx-auto space-y-8 py-8"</span>&gt;</span>
+          {/* Header */}
+          <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"flex items-center justify-between bg-white p-6 rounded-2xl border border-gray-300"</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-name">h1</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"text-2xl md:text-3xl font-bold text-gray-800"</span>&gt;</span>
+                Dashboard
+              <span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"text-sm text-gray-500 mt-1"</span>&gt;</span>
+                Welcome back,{" "}
+                <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"font-medium"</span>&gt;</span>{user.email}<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+              <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"w-12 h-12 rounded-full bg-gray-600 text-white flex items-center justify-center font-semibold text-lg shadow-sm"</span>&gt;</span>
+              {user.email.charAt(0).toUpperCase()}
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+          <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+          {/* Students CRUD */}
+          <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"bg-white rounded-2xl border border-gray-300 p-6"</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">StudentsPanel</span> /&gt;</span>
+          <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span></span>
+    );
+  }
+
+  <span class="hljs-comment">// ================= PUBLIC PAGE =================</span>
+  <span class="hljs-keyword">return</span> (
+    <span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">main</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"flex-1 flex flex-col items-center justify-center space-y-6"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"flex text-start px-4 space-x-4"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">img</span>
+          <span class="hljs-attr">src</span>=<span class="hljs-string">{profilePic}</span>
+          <span class="hljs-attr">alt</span>=<span class="hljs-string">"Profile"</span>
+          <span class="hljs-attr">className</span>=<span class="hljs-string">"w-40 h-40 rounded-full shadow-lg border-4 border-white"</span>
+        /&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"space-y-4"</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">h1</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"text-4xl md:text-5xl font-bold"</span>&gt;</span>
+            Welcome to My React Site
+          <span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"text-lg md:text-xl"</span>&gt;</span>
+            Hello! I'm learning{" "}
+            <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"font-semibold text-blue-600"</span>&gt;</span>React<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>.
+          <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+
+      <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">{StemBuilding}</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">"StemBuilding"</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"max-w-3xl"</span> /&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span></span>
+  );
+}
+</div></code></pre>
+<hr>
+<h2 id="important-remove-unique-constraint-on-namelatin">Important: Remove Unique Constraint on name_latin</h2>
+<p>Before creating students, make sure the <code>name_latin</code> column does <strong>NOT</strong> have a unique constraint. This allows you to create multiple students with the same name.</p>
+<h3 id="how-to-allow-same-name-again">How to allow same name again</h3>
+<ol>
+<li><strong>Open Supabase Dashboard</strong> → Navigate to your <code>students</code> table</li>
+<li><strong>Go to the &quot;Constraints&quot; tab</strong> and find a constraint like <code>students_name_latin_key</code></li>
+<li><strong>Delete that constraint</strong> by clicking the trash icon</li>
+</ol>
+<p><strong>OR</strong> run this SQL in Supabase SQL editor:</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">ALTER</span> <span class="hljs-keyword">TABLE</span> students
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">CONSTRAINT</span> <span class="hljs-keyword">IF</span> <span class="hljs-keyword">EXISTS</span> students_name_latin_key;
+</div></code></pre>
+<p>Replace <code>students_name_latin_key</code> with the exact constraint name shown in your constraints list or error message.</p>
+<p>After removing the constraint, you can create multiple students with the same name.</p>
+<hr>
+<p><strong>Github Repository</strong>
+https://github.com/rupp-ite/wct1_reactjs.git  branch: student_crud</p>
+
+</body>
+</html>
